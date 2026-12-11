@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu jeito de cotar no automático · Desiree Fontes</title>
+<meta name="description" content="O jeito que eu testei e uso para cotar no Revit com IA. O plugin monta o pedido, a IA cota a planta.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=League+Gothic&family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ox:#4F1118;--ox2:#2E0A0F;--paper:#FAF8F6;--paper2:#F2EDEA;--ink:#23191A;--muted:#6B5F5B;--rule:#D8D0CB;--dim:#9B2C2C;--lar:#E8662E;--wrap:1040px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+.narrow{max-width:700px}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:clamp(38px,6.4vw,66px);font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:20px}
+p{margin:0 0 1em}
+section{padding:72px 0}
+.muted{color:var(--muted)}
+.cta{display:inline-block;background:var(--lar);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:17px 30px;border-radius:12px}
+.cta:hover{background:#d4561f}
+.rot{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+/* topo */
+.hero{background:var(--ox);color:#F6EFEC}
+.hero .wrap{padding-top:28px;padding-bottom:64px}
+.marca{font-weight:700;font-size:17px;margin-bottom:40px}
+.marca span{color:#D9A9A2;font-weight:400}
+.hero h1{color:#fff;max-width:14ch}
+.hero .sub{font-size:21px;color:#E3C9C4;max-width:40ch;margin:20px 0 30px}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:46px}
+.ad figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;position:relative}
+.ad .tag{position:absolute;top:12px;left:12px;background:var(--ox2);color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:6px}
+.ad .tag.d{background:var(--lar)}
+.nota{font-size:13px;color:#C9A9A3;margin-top:10px}
+.selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.selos span{border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600}
+.selos span:first-child{background:#fff;color:var(--ox);border-color:#fff}
+.precisa{background:#FFF4E8;border-left:4px solid var(--lar);border-radius:6px;padding:12px 14px;font-size:14.5px;margin-top:14px;color:var(--ink)}
+h1,h2{text-wrap:balance}
+.preco h2{max-width:18ch;margin:0 auto}
+.caixa .cta{font-size:16px;padding:16px 22px}
+.numero{display:flex;align-items:baseline;gap:18px;margin-top:34px;flex-wrap:wrap}
+.numero b{font-family:"League Gothic",Impact,sans-serif;font-weight:400;font-size:150px;line-height:.85;color:var(--lar)}
+.numero span{font-family:"League Gothic",Impact,sans-serif;font-size:46px;text-transform:uppercase;color:var(--ox);line-height:1;max-width:12ch}
+.nota-num{font-size:14px;color:var(--muted);margin-top:12px;max-width:60ch}
+/* passos */
+.fluxo{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:start;margin-top:40px}
+.passo{text-align:center}
+.ico{width:112px;height:112px;margin:0 auto 18px;border-radius:50%;background:var(--ox);display:grid;place-items:center;position:relative}
+.ico svg{width:54px;height:54px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico b{position:absolute;top:-4px;right:-4px;width:36px;height:36px;border-radius:50%;background:var(--lar);color:#fff;font-size:18px;display:grid;place-items:center}
+.passo h3{font-size:22px;max-width:14ch;margin:0 auto}
+.passo p{font-size:15px;color:var(--muted);margin:8px auto 0;max-width:22ch}
+.seta{padding-top:44px;text-align:center}
+.seta svg{width:40px;height:24px;stroke:var(--dim);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.depois{margin:38px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.depois div{background:var(--paper2);border-radius:12px;padding:16px 18px;font-size:16px}
+.depois b{display:block;font-size:17px;margin-bottom:2px}
+.foto{border-radius:12px;overflow:hidden;border:1px solid var(--rule);margin-top:40px;background:#fff}
+.leg{font-size:14px;color:var(--muted);margin-top:10px}
+/* o que cota */
+.cinza{background:var(--paper2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:#fff;border:1px solid var(--rule);border-radius:999px;padding:9px 16px;font-weight:600;font-size:16px}
+.chip i{font-style:normal;color:var(--dim);margin-right:6px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.grande{font-size:22px;font-weight:600;line-height:1.35;margin-top:16px}
+/* por que */
+.porque{background:var(--ox2);color:#F3E7E4}
+.porque h2{color:#fff}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.tres div{border-top:2px solid var(--lar);padding-top:14px}
+.tres b{display:block;color:#fff;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}
+/* não precisa */
+.nao{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.nao div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px;font-weight:600}
+.nao div::before{content:"✕";display:block;color:var(--dim);font-size:20px;margin-bottom:6px}
+/* vivo */
+.vivo{background:var(--paper2)}
+.quatro{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.quatro div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:20px;font-size:15px;color:var(--muted)}
+.quatro b{display:block;color:var(--ink);font-size:18px;margin:10px 0 4px}
+.quatro svg{width:34px;height:34px;stroke:var(--dim);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* preço */
+.preco{background:var(--ox);color:#F6EFEC;text-align:center}
+.preco h2{color:#fff}
+.caixa{background:#fff;color:var(--ink);border-radius:14px;max-width:540px;margin:30px auto 0;padding:30px 28px;text-align:left}
+.leva{list-style:none;padding:0;margin:0}
+.leva li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--paper2);font-weight:500}
+.leva svg{flex:0 0 26px;width:26px;height:26px;stroke:var(--dim);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.valor{font-size:60px;font-weight:800;letter-spacing:-.03em;text-align:center;margin:20px 0 0}
+.avista{text-align:center;color:var(--muted);margin-bottom:16px}
+.suporte{display:flex;gap:12px;align-items:center;background:#EAF6EE;border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:15px}
+.suporte svg{flex:0 0 28px;width:28px;height:28px;stroke:#1F7A3F;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.garantia{font-size:15px;color:var(--muted);text-align:center;margin-top:16px}
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--dim)}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);padding:34px 0;text-align:center}
+footer a{color:var(--muted)}
+@media(max-width:760px){
+  section{padding:56px 0}
+  .ad,.duas,.tres,.nao,.depois,.quatro{grid-template-columns:1fr}
+  .fluxo{grid-template-columns:1fr}
+  .seta{padding:12px 0}
+  .seta svg{transform:rotate(90deg)}
+  .marca{margin-bottom:30px}
+}
+
+/* ===================== TEMA B: EDITORIAL BORDÔ (linha dos stories) ===================== */
+[data-tema=b] body{font-family:Montserrat,Arial,sans-serif;background:#F6EEE6}
+[data-tema=b] h1,[data-tema=b] h2{font-family:"League Gothic",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+[data-tema=b] h1{font-size:clamp(64px,10vw,124px)}
+[data-tema=b] h2{font-size:clamp(44px,6vw,72px)}
+[data-tema=b] .hero h1{max-width:12ch}
+[data-tema=b] .hero h1{color:var(--ox);display:inline;background:#fff;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 14px}
+[data-tema=b] .hero .sub{font-size:22px;font-weight:500;color:#fff;margin-top:26px}
+[data-tema=b] .ad figure{border-radius:4px;border:8px solid #fff;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+[data-tema=b] .ad figure:first-child{transform:rotate(-2.5deg)}[data-tema=b] .ad figure:last-child{transform:rotate(2deg) translateY(14px)}
+[data-tema=b] .ad figure::after{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(255,240,200,.75);transform:rotate(-3deg)}
+[data-tema=b] .ad .tag{font-family:"League Gothic";font-size:26px;font-weight:400;top:auto;bottom:12px}
+[data-tema=b] .rot{font-family:Caveat,cursive;font-size:30px;text-transform:none;letter-spacing:0;color:var(--lar);font-weight:600}
+[data-tema=b] .cinza,[data-tema=b] .vivo{background:#EBDDD2}
+[data-tema=b] .ico{border-radius:18px;transform:rotate(-4deg);box-shadow:0 12px 24px rgba(79,17,24,.3)}
+[data-tema=b] .ico b{font-family:"League Gothic";font-size:26px;font-weight:400;width:44px;height:44px}
+[data-tema=b] .passo h3{font-family:"League Gothic";font-weight:400;text-transform:uppercase;font-size:34px;line-height:1}
+[data-tema=b] .foto{border:8px solid #fff;border-radius:4px;box-shadow:0 22px 44px rgba(35,25,26,.25);transform:rotate(-.6deg)}
+[data-tema=b] .chip{background:var(--ox);color:#fff;border:0;font-weight:700}
+[data-tema=b] .chip i{color:#F2B9A8}
+[data-tema=b] .grande{font-family:Caveat,cursive;font-size:32px;color:var(--ox)}
+[data-tema=b] .tres b{font-family:"League Gothic";font-weight:400;font-size:52px;text-transform:uppercase}
+[data-tema=b] .nao div,[data-tema=b] .quatro div{border:0;box-shadow:0 10px 26px rgba(79,17,24,.12)}
+[data-tema=b] .caixa{border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(-.8deg)}
+[data-tema=b] .valor{font-family:"League Gothic";font-weight:400;font-size:110px;color:var(--ox);line-height:1}
+[data-tema=b] .cta{font-family:Montserrat;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;box-shadow:0 10px 24px rgba(232,102,46,.45)}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="marca">Desiree Fontes <span>· arquiteta que trabalha com tecnologia</span></div>
+    <h1>Meu jeito de cotar no automático</h1>
+    <p class="sub">Tem tutorial demais por aí. Esse é o jeito que eu testei e uso: um plugin para Revit que monta o pedido, e o Claude, a IA da Anthropic, cota a sua planta.</p>
+    <a class="cta" href="#preco">Quero o seu jeito de cotar no Revit</a>
+    <div class="selos"><span>Funciona com o Claude</span><span>Revit completo 2023 a 2027 (não LT)</span><span>Windows</span></div>
+    <div class="ad">
+      <figure><span class="tag">Antes</span><img src="img/planta-antes.jpg" alt="Planta do pavimento superior no Revit, sem cotas"></figure>
+      <figure><span class="tag d">Um pedido depois</span><img src="img/planta-depois.jpg" alt="A mesma planta cotada: paredes, vãos, totais, medidas internas e níveis"></figure>
+    </div>
+    <p class="nota">Modelo de exemplo da Autodesk.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap narrow">
+    <h2>O cliente mexeu numa janela. E lá se vão as linhas de cota inteiras.</h2>
+    <p class="grande muted">Cota é trabalho com regra. Trabalho com regra, eu delego.</p>
+    <div class="numero"><b>80%</b><span>menos tempo cotando uma planta*</span></div>
+    <p class="nota-num">* Minha estimativa, numa planta de casa: cerca de 1 hora cotando à mão × uns 10 minutos com o plugin, já contando a conferência. O Claude cota em segundos; o resto é você olhando.</p>
+  </div>
+</section>
+
+<section class="cinza" style="padding-top:64px">
+  <div class="wrap">
+    <div class="rot">Como eu faço</div>
+    <h2>3 passos. Poucos cliques. Nada de digitar pedido.</h2>
+    <div class="fluxo">
+      <div class="passo">
+        <div class="ico"><b>1</b><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div>
+        <h3>Instalo em poucos cliques</h3>
+        <p>Uma vez só. A aba aparece no Revit.</p>
+      </div>
+      <div class="seta"><svg viewBox="0 0 40 24"><path d="M2 12h34"/><path d="M28 5l8 7-8 7"/></svg></div>
+      <div class="passo">
+        <div class="ico"><b>2</b><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="M7 12l2 2 3-3"/><path d="M14 13h4"/><path d="M7 17h11"/></svg></div>
+        <h3>O plugin lê o projeto e monta o pedido</h3>
+        <p>Escolho o que cotar e a vista. Ele copia o pedido pronto para o Claude.</p>
+      </div>
+      <div class="seta"><svg viewBox="0 0 40 24"><path d="M2 12h34"/><path d="M28 5l8 7-8 7"/></svg></div>
+      <div class="passo">
+        <div class="ico"><b>3</b><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg></div>
+        <h3>Colo no Claude e ele cota</h3>
+        <p>As cotas aparecem no Revit, na hora.</p>
+      </div>
+    </div>
+    <div class="depois">
+      <div><b>Ficou bom?</b>Confiro a vista e sigo para a próxima.</div>
+      <div><b>Quero ajustar?</b>Continuo conversando com o Claude ali mesmo.</div>
+    </div>
+    <div class="foto"><img src="img/revit-janela.jpg" alt="A janela do plugin aberta no Revit, com o pedido copiado e a planta já cotada atrás"></div>
+    <p class="leg">A janela do plugin no meu projeto de teste: o pedido sai pronto, eu só colo. Não gostou? Um Ctrl+Z desfaz.</p>
+    <div style="text-align:center;margin-top:30px"><a class="cta" href="#preco">Quero o seu jeito de cotar no Revit</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap duas">
+    <div>
+      <div class="rot">O que ele cota</div>
+      <h2>Planta, corte e fachada de arquitetura.</h2>
+      <div class="chips">
+        <span class="chip"><i>↔</i>vãos</span>
+        <span class="chip"><i>↔</i>paredes</span>
+        <span class="chip"><i>↔</i>totais</span>
+        <span class="chip"><i>↔</i>medidas internas</span>
+        <span class="chip"><i>▼</i>níveis</span>
+        <span class="chip"><i>↕</i>pé-direito</span>
+        <span class="chip"><i>↕</i>peitoris</span>
+        <span class="chip"><i>↗</i>escada</span>
+      </div>
+      <p class="grande">Projeto mudou? Rodo de novo por cima: o que já está cotado fica, o que falta entra.</p>
+      <p class="muted" style="margin-top:10px">A conferência continua sua: eu olho cada vista antes de entregar, e você também vai olhar.</p>
+    </div>
+    <div class="foto" style="margin-top:0"><img src="img/corte.jpg" alt="Corte da casa cotado no Revit: níveis, pé-direito, portas, bancadas e forro"></div>
+  </div>
+</section>
+
+<section class="porque">
+  <div class="wrap">
+    <div class="rot" style="color:#E8A08A">Por que desse jeito</div>
+    <h2>Não é mais um tutorial. É o que sobrou depois que eu testei.</h2>
+    <div class="tres">
+      <div><b>4 versões</b>Refiz o plugin quatro vezes até ficar do jeito que eu uso.</div>
+      <div><b>Sem prompt</b>Escrever pedido para o Claude era o que mais travava. Agora o plugin escreve.</div>
+      <div><b>Seu padrão</b>Usa os tipos de cota do seu arquivo. Nada de mudar template.</div>
+    </div>
+  </div>
+</section>
+
+<section class="vivo">
+  <div class="wrap">
+    <div class="rot">Um plugin vivo</div>
+    <h2>Eu não lanço e sumo. Eu uso esse plugin, então ele não para de melhorar.</h2>
+    <div class="quatro">
+      <div><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Mandar sugestão</b>Tem um botão na própria janela do plugin. Chega direto em mim.</div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 16h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><b>Relatar problema</b>Deu algo errado no seu projeto? Me conta que eu olho e corrijo.</div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><b>Pedir melhoria</b>Eu leio todos os pedidos. Os que servem para muita gente entram nas próximas versões.</div>
+      <div><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg><b>Atualizações incluídas</b>Saiu versão nova, você recebe. Sem pagar de novo.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rot">Você não precisa</div>
+    <div class="nao">
+      <div>Saber programar nem abrir o Dynamo</div>
+      <div>Mudar o seu template</div>
+      <div>Ficar olhando enquanto ele trabalha</div>
+    </div>
+  </div>
+</section>
+
+<section class="preco" id="preco">
+  <div class="wrap">
+    <h2>Toma aqui o meu jeito de cotar no Revit com IA.</h2>
+    <div class="caixa">
+      <ul class="leva">
+        <li><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>O plugin (Revit completo 2023 a 2027, Windows)</li>
+        <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Guia passo a passo com prints</li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Vídeo de uso na área de membros</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg>As atualizações do plugin</li>
+      </ul>
+      <div class="precisa"><b>Você vai usar com o Claude.</b> É a IA da Anthropic: o aplicativo é gratuito para baixar e funciona até no plano grátis, com menos pedidos por dia. O Claude não está incluído no valor.</div>
+      <div class="valor">R$ 67</div>
+      <div class="avista">à vista</div>
+      <div class="suporte"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span><b>Suporte comigo pelo WhatsApp</b> até funcionar no seu computador.</span></div>
+      <div style="text-align:center"><a class="cta" href="https://pay.hotmart.com/I108880776D?off=sv680dub">Quero o seu jeito de cotar no Revit</a></div>
+      <p class="garantia">Testa por 7 dias. Se não servir para você, me fala que eu devolvo o seu dinheiro.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Perguntas</h2>
+    <div style="margin-top:18px">
+      <details><summary>Funciona com o ChatGPT ou outra IA?</summary><p>Não. O plugin foi feito e testado com o Claude, a IA da Anthropic. É ele que conversa com o seu Revit.</p></details>
+      <details><summary>O que eu preciso ter?</summary><p>Revit 2023 a 2027 completo (o Revit LT não aceita plugin), Windows e o aplicativo do Claude no computador. Funciona até no plano gratuito do Claude, só que com menos pedidos por dia.</p></details>
+      <details><summary>Ele apaga as minhas cotas?</summary><p>Não. Ele mantém o que você já fez e completa o que falta. E tudo o que ele faz num pedido sai com um Ctrl+Z.</p></details>
+      <details><summary>Funciona no meu template?</summary><p>Funciona. Ele usa os tipos de cota do seu arquivo. Você escolhe o tipo e a distância entre as linhas uma vez, e ele grava.</p></details>
+      <details><summary>O meu projeto vai para a internet?</summary><p>A IA recebe o pedido e o que ela lê da vista para cotar. Se o projeto é de cliente, confere o que o seu contrato permite.</p></details>
+      <details><summary>E se travar na instalação?</summary><p>Me chama no WhatsApp que eu te acompanho até funcionar.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cinza">
+  <div class="wrap narrow">
+    <p style="font-size:20px;margin:0">Sou a Desiree, arquiteta. Trabalho com documentação executiva em Revit e fui ensinando ao Claude o jeito que eu coto. Pega para você também.</p>
+  </div>
+</section>
+
+<footer>
+  <a href="termos.html">Termos</a> · <a href="privacidade.html">Privacidade</a> · <a href="https://wa.me/5511988114901">WhatsApp</a>
+</footer>
+
+<script>
+</script>
+</body>
+</html>
