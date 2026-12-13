@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desiree Fontes | Diagnóstico Revit</title>
+<meta name="description" content="Descubra quanto tempo o Revit está tomando de você. Diagnóstico de 9 perguntas com a arquiteta Desiree Fontes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1E33;
+    --ink:#1D2A45;
+    --bordo:#651626;
+    --bordo-escuro:#4c1019;
+    --bege:#F3EFE8;
+    --linha:#d8cfc1;
+    --suave:#5b6478;
+    --branco:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Raleway',system-ui,sans-serif;background:var(--bege);color:var(--ink);line-height:1.5;min-height:100vh}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--bordo);outline-offset:3px}
+  .wrap{max-width:480px;margin:0 auto;padding:0 20px}
+
+  /* ---------- capa ---------- */
+  .capa{background:var(--navy);color:var(--bege);padding:40px 0 36px;position:relative;overflow:hidden}
+  .capa::after{ /* malha de eixos, discreta, como uma planta */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+    background-image:linear-gradient(var(--bege) 1px,transparent 1px),linear-gradient(90deg,var(--bege) 1px,transparent 1px);
+    background-size:44px 44px;background-position:-1px -1px;
+  }
+  .capa .wrap{position:relative;z-index:1}
+  .quem{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+  .monograma{width:44px;height:44px;border:1.5px solid var(--bege);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.04em}
+  .quem strong{display:block;font-weight:700;font-size:16px}
+  .quem span{font-size:14px;opacity:.75}
+  .capa h1{font-weight:800;font-size:clamp(30px,8.4vw,38px);line-height:1.08;letter-spacing:-.02em;max-width:14ch}
+  .capa p.sub{margin-top:14px;font-size:16px;opacity:.85;max-width:34ch}
+
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:14px 20px;border:0;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none;text-align:center;transition:background .15s}
+  .btn-principal{background:var(--bordo);color:var(--branco)}
+  .btn-principal:hover{background:var(--bordo-escuro)}
+  .btn-linha{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-linha:hover{background:rgba(29,42,69,.06)}
+  .capa .btn{margin-top:26px}
+  .capa .nota{margin-top:10px;font-size:13px;opacity:.65;text-align:center}
+
+  /* ---------- links da bio ---------- */
+  .links{padding-top:28px;padding-bottom:40px}
+  .links h2{font-size:15px;font-weight:600;color:var(--suave);margin-bottom:10px}
+  .link{display:block;padding:16px 0;border-bottom:1px solid var(--linha);text-decoration:none}
+  .link:first-of-type{border-top:1px solid var(--linha)}
+  .link strong{display:block;font-weight:700;font-size:17px}
+  .link span{display:block;font-size:14px;color:var(--suave);margin-top:2px}
+  .link:hover strong{color:var(--bordo)}
+  .rodape{font-size:13px;color:var(--suave);padding-top:8px;padding-bottom:32px}
+
+  /* ---------- diagnóstico ---------- */
+  .tela{display:none}
+  .tela.ativa{display:block}
+  .quiz{padding-top:24px;padding-bottom:40px}
+  .topo-quiz{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+  .voltar{background:none;border:0;color:var(--suave);font-size:15px;font-weight:600;padding:6px 0}
+  .voltar[hidden]{visibility:hidden;display:block}
+
+  /* progresso como uma linha de cota */
+  .cota{position:relative;height:34px;margin-bottom:26px}
+  .cota .base{position:absolute;left:0;right:0;top:20px;height:1.5px;background:var(--linha)}
+  .cota .feito{position:absolute;left:0;top:20px;height:1.5px;background:var(--bordo);transition:width .35s ease}
+  .cota .tick{position:absolute;top:13px;width:1.5px;height:15px;background:var(--linha)}
+  .cota .tick.on{background:var(--bordo)}
+  .cota .valor{position:absolute;top:0;font-size:12px;font-weight:700;color:var(--bordo);transform:translateX(-50%);white-space:nowrap;transition:left .35s ease}
+
+  .pergunta{font-weight:800;font-size:clamp(22px,6vw,26px);line-height:1.2;letter-spacing:-.01em;margin-bottom:22px}
+  .opcoes{display:grid;gap:10px}
+  .opcao{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--branco);border:1.5px solid var(--linha);border-radius:4px;padding:15px 16px;font-size:16px;font-weight:500;color:var(--ink);transition:border-color .12s}
+  .opcao:hover{border-color:var(--ink)}
+  .opcao .marca{flex:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:50%}
+  .opcao.sel{border-color:var(--bordo)}
+  .opcao.sel .marca{background:var(--bordo);border-color:var(--bordo);box-shadow:inset 0 0 0 3px var(--branco)}
+
+  /* ---------- resultado como carimbo de prancha ---------- */
+  .resultado{padding-top:24px;padding-bottom:48px}
+  .prancha{background:var(--branco);border:1.5px solid var(--ink);margin-bottom:22px}
+  .prancha .corpo{padding:22px 18px 20px}
+  .prancha h2{font-weight:800;font-size:clamp(24px,6.6vw,30px);line-height:1.12;letter-spacing:-.015em}
+  .prancha p{margin-top:12px;font-size:16px}
+  .medida{margin-top:22px}
+  .medida .cota{margin-bottom:6px}
+  .medida .escala{display:flex;justify-content:space-between;font-size:12px;color:var(--suave)}
+  .carimbo{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--ink)}
+  .carimbo div{padding:9px 12px;border-bottom:1px solid var(--ink)}
+  .carimbo div:last-child{border-bottom:0}
+  .carimbo div.esq{border-right:1px solid var(--ink)}
+  .carimbo div.largo{grid-column:1/-1}
+  .carimbo small{display:block;font-size:11px;color:var(--suave);font-weight:600}
+  .carimbo b{display:block;font-size:14px;font-weight:700;margin-top:1px}
+  .acoes{display:grid;gap:10px}
+  .privacidade{font-size:13px;color:var(--suave);margin-top:16px}
+  .refazer{background:none;border:0;color:var(--suave);font-weight:600;font-size:15px;margin-top:18px;text-decoration:underline}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ======== INÍCIO / BIO ======== -->
+<main id="inicio" class="tela ativa">
+  <header class="capa">
+    <div class="wrap">
+      <div class="quem">
+        <div class="monograma" aria-hidden="true">DF</div>
+        <div><strong>Desiree Fontes</strong><span>Arquiteta. Resolvo gargalos no Revit.</span></div>
+      </div>
+      <h1>Quanto tempo o Revit está tomando de você?</h1>
+      <p class="sub">Responda 9 perguntas sobre a sua rotina e veja onde está o retrabalho que dá para cortar.</p>
+      <button class="btn btn-principal" id="comecar">Fazer o diagnóstico</button>
+      <p class="nota">Cerca de 2 minutos. Sem cadastro.</p>
+    </div>
+  </header>
+
+  <section class="links wrap" aria-label="Links">
+    <h2>Também por aqui</h2>
+    <a class="link" id="link-sprint" href="#diagnostico">
+      <strong>Sprint Revit</strong>
+      <span>14 dias no seu projeto real. Comece pelo diagnóstico</span>
+    </a>
+    <!-- Ferramentas prontas: escondido por enquanto (26/10), foco no Sprint -->
+  </section>
+  <footer class="rodape wrap">@desiree.fontes</footer>
+</main>
+
+<!-- ======== PERGUNTAS ======== -->
+<main id="quiz" class="tela">
+  <div class="quiz wrap">
+    <div class="topo-quiz">
+      <button class="voltar" id="voltar">Voltar</button>
+      <span id="contador" style="font-size:14px;color:var(--suave);font-weight:600"></span>
+    </div>
+    <div class="cota" id="cota-quiz" aria-hidden="true"></div>
+    <h1 class="pergunta" id="pergunta" tabindex="-1"></h1>
+    <div class="opcoes" id="opcoes" role="group"></div>
+  </div>
+</main>
+
+<!-- ======== RESULTADO ======== -->
+<main id="resultado" class="tela">
+  <div class="resultado wrap">
+    <article class="prancha">
+      <div class="corpo">
+        <h2 id="r-titulo" tabindex="-1"></h2>
+        <p id="r-texto"></p>
+        <p id="r-tempo"></p>
+        <div class="medida" aria-hidden="true">
+          <div class="cota" id="cota-resultado"></div>
+          <div class="escala"><span>processo leve</span><span>muito retrabalho</span></div>
+        </div>
+      </div>
+      <div class="carimbo">
+        <div class="largo"><small>Projeto</small><b>Diagnóstico de processo no Revit</b></div>
+        <div class="largo"><small>Resultado</small><b id="r-faixa"></b></div>
+        <div class="esq"><small>Pontuação</small><b id="r-score"></b></div>
+        <div><small>Data</small><b id="r-data"></b></div>
+        <div class="largo"><small>Maior incômodo</small><b id="r-dor"></b></div>
+      </div>
+    </article>
+    <div class="acoes" id="acoes"></div>
+    <p class="privacidade">Suas respostas não ficam salvas. Elas só chegam até mim se você clicar para falar no WhatsApp.</p>
+    <button class="refazer" id="refazer">Refazer o diagnóstico</button>
+  </div>
+</main>
+
+<script>
+/* ===== CONFIGURAÇÃO: ajuste aqui ===== */
+const CONFIG = {
+  whatsapp: '5511988114901',
+  instagram: 'https://www.instagram.com/desiree.fontes/',
+  direct: 'https://ig.me/m/desiree.fontes', // lista do LabTech: a pessoa manda LABTECH no direct
+  ferramentasUrl: '' // página das ferramentas. Vazio = link escondido.
+};
+
+/* ===== PERGUNTAS ===== (pontos de 0 a 3; a última não pontua) */
+const PERGUNTAS = [
+  {id:'tempo', resumo:'Ajustes repetidos por semana', texto:'Quanto tempo por semana você gasta em ajustes repetidos, como cotar, tagear, renomear e renumerar?',
+   opcoes:[['Menos de 1 hora',0],['De 1 a 3 horas',1],['De 3 a 6 horas',2],['Mais de 6 horas',3]]},
+  {id:'voltas', resumo:'Voltas de uma prancha', texto:'Quantas vezes uma prancha volta para correção antes de sair?',
+   opcoes:[['Sai de primeira ou volta uma vez',0],['Duas vezes',1],['Três ou quatro vezes',2],['Cinco ou mais',3]]},
+  {id:'alteracao', resumo:'Pranchas afetadas por alteração', texto:'Quando o projeto muda, quantas pranchas você precisa revisar ou corrigir na mão?',
+   opcoes:[['Uma ou duas',0],['De 3 a 5',1],['De 6 a 10',2],['Mais de 10',3]]},
+  {id:'template', resumo:'Template', texto:'O seu escritório tem um template, e ele é seguido?',
+   opcoes:[['Tem e todo mundo segue',0],['Tem, mas cada um segue de um jeito',1],['Tem, mas ninguém segue',2],['Não tem template',3]]},
+  {id:'pessoa', resumo:'Entrega executiva', texto:'A entrega executiva depende de uma pessoa específica?',
+   opcoes:[['Não, qualquer pessoa da equipe entrega',0],['Em parte',1],['Sim, sem essa pessoa não sai',3]]},
+  {id:'tentou', resumo:'Tentativa de automatizar', texto:'Você já tentou automatizar alguma tarefa no Revit, com IA, plugin ou rotina pronta?',
+   opcoes:[['Não sinto necessidade',0],['Nunca tentei',1],['Tentei e funcionou',1],['Tentei e desisti',3]]},
+  {id:'projetos', resumo:'Projetos ativos', texto:'Quantos projetos ativos você toca ao mesmo tempo?',
+   opcoes:[['Um',0],['Dois ou três',1],['De quatro a seis',2],['Sete ou mais',3]]},
+  {id:'dor', resumo:'Maior incômodo', texto:'O que mais te incomoda hoje no Revit?',
+   opcoes:[['Cotar e tagear na mão',null],['Conferir e revisar pranchas',null],['Retrabalho a cada alteração',null],['Tabela que não bate com o modelo',null],['Falta de padrão entre os projetos',null]]},
+  {id:'caminho', resumo:'Como prefere resolver', texto:'Como você prefere resolver isso?',
+   opcoes:[['Quero que alguém monte pra mim, no meu padrão, e eu só uso',null],['Quero aprender a montar as minhas skills e automações',null]]}
+];
+const PONTUAVEIS = PERGUNTAS.filter(p=>p.opcoes.some(o=>o[1]!==null));
+const MAX = PONTUAVEIS.reduce((s,p)=>s+Math.max(...p.opcoes.map(o=>o[1])),0);
+
+let atual = 0;
+const respostas = {};
+const $ = id => document.getElementById(id);
+const wa = msg => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
+
+/* links da bio */
+// link-ferramentas escondido por enquanto (26/10)
+
+function mostrar(tela, foco){
+  document.querySelectorAll('.tela').forEach(t=>t.classList.toggle('ativa', t.id===tela));
+  window.scrollTo(0,0);
+  if (foco) $(foco).focus({preventScroll:true});
+}
+
+/* desenha uma linha de cota com marcas, preenchida até a fração f, com rótulo opcional */
+function desenharCota(el, divisoes, f, rotulo){
+  let html = '<div class="base"></div><div class="feito" style="width:'+(f*100)+'%"></div>';
+  for (let i=0;i<=divisoes;i++){
+    const x = i/divisoes*100;
+    html += '<div class="tick'+(x<=f*100+0.01?' on':'')+'" style="left:calc('+x+'% - '+(i===divisoes?1.5:0)+'px)"></div>';
+  }
+  if (rotulo) html += '<div class="valor" style="left:'+Math.min(Math.max(f*100,8),92)+'%">'+rotulo+'</div>';
+  el.innerHTML = html;
+}
+
+function renderPergunta(){
+  const p = PERGUNTAS[atual];
+  $('contador').textContent = (atual+1)+' de '+PERGUNTAS.length;
+    $('voltar').textContent = atual===0 ? 'Início' : 'Voltar';
+  desenharCota($('cota-quiz'), PERGUNTAS.length, atual/PERGUNTAS.length, Math.round(atual/PERGUNTAS.length*100)+'%');
+  $('pergunta').textContent = p.texto;
+  const box = $('opcoes'); box.innerHTML='';
+  box.setAttribute('aria-label', p.texto);
+  p.opcoes.forEach(([txt],i)=>{
+    const b = document.createElement('button');
+    b.className = 'opcao' + (respostas[p.id]===i?' sel':'');
+    b.innerHTML = '<span class="marca" aria-hidden="true"></span><span></span>';
+    b.lastChild.textContent = txt;
+    b.setAttribute('aria-pressed', respostas[p.id]===i);
+    b.onclick = ()=>{
+      respostas[p.id]=i;
+      box.querySelectorAll('.opcao').forEach((o,j)=>{o.classList.toggle('sel',j===i);o.setAttribute('aria-pressed',j===i)});
+      setTimeout(()=>{ if(atual<PERGUNTAS.length-1){atual++;renderPergunta();$('pergunta').focus({preventScroll:true});} else resultado(); }, 220);
+    };
+    box.appendChild(b);
+  });
+}
+
+function texto(id){ const p=PERGUNTAS.find(q=>q.id===id); return p.opcoes[respostas[id]][0]; }
+
+function resultado(){
+  const soma = PONTUAVEIS.reduce((s,p)=>s+p.opcoes[respostas[p.id]][1],0);
+  const score = Math.round(soma/MAX*100);
+  const dor = texto('dor');
+  const dorMin = dor.charAt(0).toLowerCase()+dor.slice(1);
+  let faixa, titulo, corpo, botoes;
+
+  const msgWa = (intencao)=>{
+    const linhas = PERGUNTAS.filter(p=>p.id!=='dor').map(p=>'- '+p.resumo+': '+texto(p.id));
+    return 'Oi, Desiree! Fiz o diagnóstico de Revit.\n'+
+      'Pontuação: '+score+'/100 ('+faixa+')\n'+
+      'Maior incômodo: '+dor+'\n'+linhas.join('\n')+'\n\n'+intencao;
+  };
+
+  if (score>=65){
+    faixa='Alto potencial de ganho de tempo';
+    titulo='Tem bastante tempo para recuperar no seu processo.';
+    corpo='Pelo que você respondeu, o retrabalho já pesa na sua rotina, principalmente em '+dorMin+'. É exatamente esse tipo de gargalo que eu investigo e ajusto no Sprint Revit, dentro do projeto que você já está desenvolvendo.';
+    botoes=[['Conversar sobre o Sprint no WhatsApp', wa(msgWa('Quero conversar sobre o Sprint Revit.')),'principal']];
+  } else if (score>=35){
+    faixa='Gargalos pontuais';
+    titulo='Seu processo funciona, mas tem pontos que tomam tempo sem necessidade.';
+    corpo='O que mais aparece nas suas respostas é '+dorMin+'. Dá para resolver isso sem refazer o seu processo inteiro: no Sprint Revit eu acho o gargalo e implemento a solução com você, no seu projeto real.';
+    botoes=[['Conversar sobre o Sprint no WhatsApp', wa(msgWa('Quero entender se o Sprint Revit faz sentido para mim.')),'principal']];
+  } else {
+    faixa='Processo sob controle';
+    titulo='Você já trabalha de um jeito organizado.';
+    corpo='O ganho agora está nos detalhes, como '+dorMin+': plugins gratuitos e pequenos ajustes resolvem boa parte. Eu mostro vários deles no Instagram.';
+    botoes=[['Seguir @desiree.fontes', CONFIG.instagram,'principal'],['Tirar uma dúvida no WhatsApp', wa(msgWa('Tenho uma dúvida sobre o meu processo.')),'linha']];
+  }
+
+  /* quem quer aprender a montar vai para a lista do LabTech (uma palavra só, sem o Sprint) */
+  if (respostas.caminho===1){
+    corpo = 'O que mais aparece nas suas respostas é '+dorMin+'. Como você quer aprender a montar as suas próprias skills e automações, o caminho é o LabTech, que eu estou reconstruindo do zero. Me manda LABTECH no direct que eu te coloco na lista.';
+    botoes = score>=35
+      ? [['Mandar LABTECH no direct', CONFIG.direct,'principal']]
+      : [['Mandar LABTECH no direct', CONFIG.direct,'principal'],['Seguir @desiree.fontes', CONFIG.instagram,'linha']];
+  }
+
+  $('r-titulo').textContent = titulo;
+  $('r-texto').textContent = corpo;
+  $('r-tempo').textContent = 'Você contou que gasta '+texto('tempo').toLowerCase()+' por semana em ajustes repetidos.';
+  $('r-score').textContent = score+' de 100';
+  $('r-data').textContent = new Date().toLocaleDateString('pt-BR');
+  $('r-dor').textContent = dor;
+  desenharCota($('cota-resultado'), 10, score/100, String(score));
+  $('r-faixa').textContent = faixa;
+  const acoes = $('acoes'); acoes.innerHTML='';
+  botoes.forEach(([t,href,tipo])=>{
+    const a=document.createElement('a'); a.className='btn btn-'+tipo; a.textContent=t; a.href=href; a.target='_blank'; a.rel='noopener'; acoes.appendChild(a);
+  });
+  mostrar('resultado','r-titulo');
+}
+
+$('comecar').onclick = ()=>{ atual=0; renderPergunta(); mostrar('quiz','pergunta'); };
+$('link-sprint').onclick = (e)=>{ e.preventDefault(); $('comecar').click(); };
+$('voltar').onclick = ()=>{ if(atual===0) mostrar('inicio'); else { atual--; renderPergunta(); } };
+$('refazer').onclick = ()=>{ for(const k in respostas) delete respostas[k]; atual=0; renderPergunta(); mostrar('quiz','pergunta'); };
+</script>
+</body>
+</html>

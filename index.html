@@ -1,321 +1,268 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desiree Fontes | Diagnóstico Revit</title>
-<meta name="description" content="Descubra quanto tempo o Revit está tomando de você. Diagnóstico de 9 perguntas com a arquiteta Desiree Fontes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Escritório da Desiree</title>
+<meta name="claude:search" content="Página de links em forma de estação de trabalho ilustrada de arquiteta, com bancada, monitores com Revit e prancheta. A pessoa escolhe o que mais a trava no Revit e uma luz acende no adesivo do objeto que resolve, abrindo um cartão com o produto. Objetos em adesivo animado; outros contam quem ela é. Parecido com um link na bio interativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Raleway:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --navy:#0F1E33;
-    --ink:#1D2A45;
-    --bordo:#651626;
-    --bordo-escuro:#4c1019;
-    --bege:#F3EFE8;
-    --linha:#d8cfc1;
-    --suave:#5b6478;
-    --branco:#ffffff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{font-family:'Raleway',system-ui,sans-serif;background:var(--bege);color:var(--ink);line-height:1.5;min-height:100vh}
-  button{font:inherit;cursor:pointer}
-  a{color:inherit}
-  :focus-visible{outline:3px solid var(--bordo);outline-offset:3px}
-  .wrap{max-width:480px;margin:0 auto;padding:0 20px}
-
-  /* ---------- capa ---------- */
-  .capa{background:var(--navy);color:var(--bege);padding:40px 0 36px;position:relative;overflow:hidden}
-  .capa::after{ /* malha de eixos, discreta, como uma planta */
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
-    background-image:linear-gradient(var(--bege) 1px,transparent 1px),linear-gradient(90deg,var(--bege) 1px,transparent 1px);
-    background-size:44px 44px;background-position:-1px -1px;
-  }
-  .capa .wrap{position:relative;z-index:1}
-  .quem{display:flex;align-items:center;gap:12px;margin-bottom:34px}
-  .monograma{width:44px;height:44px;border:1.5px solid var(--bege);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.04em}
-  .quem strong{display:block;font-weight:700;font-size:16px}
-  .quem span{font-size:14px;opacity:.75}
-  .capa h1{font-weight:800;font-size:clamp(30px,8.4vw,38px);line-height:1.08;letter-spacing:-.02em;max-width:14ch}
-  .capa p.sub{margin-top:14px;font-size:16px;opacity:.85;max-width:34ch}
-
-  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:14px 20px;border:0;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none;text-align:center;transition:background .15s}
-  .btn-principal{background:var(--bordo);color:var(--branco)}
-  .btn-principal:hover{background:var(--bordo-escuro)}
-  .btn-linha{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-  .btn-linha:hover{background:rgba(29,42,69,.06)}
-  .capa .btn{margin-top:26px}
-  .capa .nota{margin-top:10px;font-size:13px;opacity:.65;text-align:center}
-
-  /* ---------- links da bio ---------- */
-  .links{padding-top:28px;padding-bottom:40px}
-  .links h2{font-size:15px;font-weight:600;color:var(--suave);margin-bottom:10px}
-  .link{display:block;padding:16px 0;border-bottom:1px solid var(--linha);text-decoration:none}
-  .link:first-of-type{border-top:1px solid var(--linha)}
-  .link strong{display:block;font-weight:700;font-size:17px}
-  .link span{display:block;font-size:14px;color:var(--suave);margin-top:2px}
-  .link:hover strong{color:var(--bordo)}
-  .rodape{font-size:13px;color:var(--suave);padding-top:8px;padding-bottom:32px}
-
-  /* ---------- diagnóstico ---------- */
-  .tela{display:none}
-  .tela.ativa{display:block}
-  .quiz{padding-top:24px;padding-bottom:40px}
-  .topo-quiz{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-  .voltar{background:none;border:0;color:var(--suave);font-size:15px;font-weight:600;padding:6px 0}
-  .voltar[hidden]{visibility:hidden;display:block}
-
-  /* progresso como uma linha de cota */
-  .cota{position:relative;height:34px;margin-bottom:26px}
-  .cota .base{position:absolute;left:0;right:0;top:20px;height:1.5px;background:var(--linha)}
-  .cota .feito{position:absolute;left:0;top:20px;height:1.5px;background:var(--bordo);transition:width .35s ease}
-  .cota .tick{position:absolute;top:13px;width:1.5px;height:15px;background:var(--linha)}
-  .cota .tick.on{background:var(--bordo)}
-  .cota .valor{position:absolute;top:0;font-size:12px;font-weight:700;color:var(--bordo);transform:translateX(-50%);white-space:nowrap;transition:left .35s ease}
-
-  .pergunta{font-weight:800;font-size:clamp(22px,6vw,26px);line-height:1.2;letter-spacing:-.01em;margin-bottom:22px}
-  .opcoes{display:grid;gap:10px}
-  .opcao{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--branco);border:1.5px solid var(--linha);border-radius:4px;padding:15px 16px;font-size:16px;font-weight:500;color:var(--ink);transition:border-color .12s}
-  .opcao:hover{border-color:var(--ink)}
-  .opcao .marca{flex:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:50%}
-  .opcao.sel{border-color:var(--bordo)}
-  .opcao.sel .marca{background:var(--bordo);border-color:var(--bordo);box-shadow:inset 0 0 0 3px var(--branco)}
-
-  /* ---------- resultado como carimbo de prancha ---------- */
-  .resultado{padding-top:24px;padding-bottom:48px}
-  .prancha{background:var(--branco);border:1.5px solid var(--ink);margin-bottom:22px}
-  .prancha .corpo{padding:22px 18px 20px}
-  .prancha h2{font-weight:800;font-size:clamp(24px,6.6vw,30px);line-height:1.12;letter-spacing:-.015em}
-  .prancha p{margin-top:12px;font-size:16px}
-  .medida{margin-top:22px}
-  .medida .cota{margin-bottom:6px}
-  .medida .escala{display:flex;justify-content:space-between;font-size:12px;color:var(--suave)}
-  .carimbo{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--ink)}
-  .carimbo div{padding:9px 12px;border-bottom:1px solid var(--ink)}
-  .carimbo div:last-child{border-bottom:0}
-  .carimbo div.esq{border-right:1px solid var(--ink)}
-  .carimbo div.largo{grid-column:1/-1}
-  .carimbo small{display:block;font-size:11px;color:var(--suave);font-weight:600}
-  .carimbo b{display:block;font-size:14px;font-weight:700;margin-top:1px}
-  .acoes{display:grid;gap:10px}
-  .privacidade{font-size:13px;color:var(--suave);margin-top:16px}
-  .refazer{background:none;border:0;color:var(--suave);font-weight:600;font-size:15px;margin-top:18px;text-decoration:underline}
-
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:light;--bg:#F3EFE8;--ink:#1D2A45;--bord:#651626;--bord2:#4c1019;--rose:#e9b8b0;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Raleway,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'League Gothic',Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;letter-spacing:.01em}
+.topo{background:var(--bord);color:#fff;padding:26px 16px 70px;text-align:center;background-image:radial-gradient(#ffffff14 1.5px,transparent 1.5px);background-size:18px 18px}
+.topo h1{font-size:46px;max-width:520px;margin:0 auto}
+.topo p{margin:8px auto 0;max-width:420px;font-size:15px;opacity:.92}
+.mao{font-family:Caveat,cursive;font-size:24px;color:var(--gold)}
+main{max-width:620px;margin:-54px auto 0;padding:0 14px 40px}
+.dores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dores button{font:700 14px/1.25 Raleway,sans-serif;text-align:left;min-height:56px;padding:10px 12px;border:0;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center;box-shadow:0 3px 0 #1D2A4522,0 8px 18px #0000001a;transition:transform .15s}
+.dores button:hover{transform:translateY(-2px)}
+.dores button span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-size:14px;color:var(--bord)}
+.dores button.on{background:var(--ink);color:#fff}
+.dores button.on span{background:var(--gold);color:var(--ink)}
+button:focus-visible,a:focus-visible,svg [data-k]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cena{margin-top:22px;background:#fff;border-radius:18px;padding:16px 10px 6px;box-shadow:0 10px 30px #0000001a}
+.cena h2{font-size:40px;text-align:center;color:var(--bord)}
+.dica{text-align:center;font-size:14px;margin:2px 0 8px}
+svg{display:block;width:100%;height:auto}
+.stk{cursor:pointer;transform-box:fill-box;transform-origin:center bottom;animation:boia 3.2s ease-in-out infinite}
+.stk:nth-of-type(2n){animation-delay:-1.1s}.stk:nth-of-type(3n){animation-delay:-2.2s}
+.stk:hover,.stk.alvo{animation:pula .6s ease-in-out infinite alternate}
+@keyframes boia{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-2px)}}
+@keyframes pula{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
+.pino{animation:pisca 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pisca{50%{transform:scale(1.35);opacity:.6}}
+.dim .stk:not(.alvo){opacity:.4}
+#luz{opacity:0;transition:opacity .35s;mix-blend-mode:multiply}
+.card{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);width:min(560px,100%);background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px #0004;padding:24px 20px 26px;transition:transform .35s;z-index:5}
+.card.aberto{transform:translate(-50%,0)}
+.tag{display:inline-block;font:800 12px Raleway;background:var(--rose);color:var(--bord2);padding:4px 10px;border-radius:99px}
+.card h3{font-size:40px;margin:10px 0 6px;color:var(--bord)}
+.card p{margin:0 0 14px}
+.card ul{margin:-4px 0 14px;padding-left:20px}
+.btn{display:block;text-align:center;background:var(--bord);color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;min-height:48px}
+.btn.zap{background:#1f8f4e}
+.btn.sec{background:none;color:var(--ink);text-decoration:underline;padding:10px;border:0;width:100%;font:600 15px Raleway;cursor:pointer}
+.x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--ink)}
+.destaque{margin-top:22px;background:var(--ink);color:#fff;border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
+.destaque::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border:16px solid #ffffff12;border-radius:50%}
+.destaque .tag{background:var(--gold);color:var(--ink)}
+.destaque h2{font-size:40px;margin:10px 0 6px}
+.destaque .btn{background:#fff;color:var(--bord);margin-top:14px}
+.oi{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.oi h2{font-size:36px;color:var(--bord)}
+.oi p{margin:4px 0 0;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links a{flex:1 1 140px;text-align:center;background:#fff;border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-weight:800;min-height:48px;box-shadow:0 3px 0 #1D2A4522}
+.rascunho{font-size:13px;text-align:center;margin-top:20px;color:#5b6478}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<header class="topo">
+  <h1>O que mais te trava no Revit hoje?</h1>
+  <p>Clica no que você mais se identifica <span class="mao">e vem ver!</span></p>
+</header>
+<main>
+<div class="dores" id="dores"></div>
 
-<!-- ======== INÍCIO / BIO ======== -->
-<main id="inicio" class="tela ativa">
-  <header class="capa">
-    <div class="wrap">
-      <div class="quem">
-        <div class="monograma" aria-hidden="true">DF</div>
-        <div><strong>Desiree Fontes</strong><span>Arquiteta. Resolvo gargalos no Revit.</span></div>
-      </div>
-      <h1>Quanto tempo o Revit está tomando de você?</h1>
-      <p class="sub">Responda 9 perguntas sobre a sua rotina e veja onde está o retrabalho que dá para cortar.</p>
-      <button class="btn btn-principal" id="comecar">Fazer o diagnóstico</button>
-      <p class="nota">Cerca de 2 minutos. Sem cadastro.</p>
-    </div>
-  </header>
+<section class="cena">
+<h2>Minha estação de trabalho</h2>
+<svg id="sc" viewBox="0 0 420 340" role="img" aria-label="Estação de trabalho ilustrada: bancada com dois monitores, prancheta, quadro de avisos, estante, janela e objetos pessoais">
+  <defs>
+    <filter id="adesivo" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/>
+      <feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="borda"/>
+      <feGaussianBlur in="d" stdDeviation="2.2" result="b"/><feOffset in="b" dx="1.5" dy="3" result="o"/>
+      <feFlood flood-color="#000" flood-opacity=".28"/><feComposite in2="o" operator="in" result="sombra"/>
+      <feMerge><feMergeNode in="sombra"/><feMergeNode in="borda"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="papel" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14L14 0" stroke="#e6dac6" stroke-width="1"/></pattern>
+    <linearGradient id="tela" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20304f"/><stop offset="1" stop-color="#16223a"/></linearGradient>
+  </defs>
+  <!-- parede e piso -->
+  <rect width="420" height="340" fill="#efe6d8"/>
+  <rect width="420" height="226" fill="url(#papel)"/>
+  <rect y="196" width="420" height="30" fill="#e3d4bd"/>
+  <rect y="226" width="420" height="114" fill="#b88f66"/>
+  <path d="M0 250H420M0 280H420M0 312H420" stroke="#a87f58" stroke-width="1.5"/>
+  <!-- janela -->
+  <g aria-hidden="true">
+    <rect x="160" y="16" width="104" height="80" rx="3" fill="#cfe1ea" stroke="#fff" stroke-width="6"/>
+    <circle cx="186" cy="38" r="10" fill="#f6e3a4"/>
+    <path d="M163 86q22-20 44-8t54-6V93H163z" fill="#8fae8b"/><path d="M163 92q30-12 60-4t38-2V93H163z" fill="#6d9470"/>
+    <path d="M212 16V96M160 56H264" stroke="#fff" stroke-width="4"/>
+  </g>
+  <!-- prateleira alta -->
+  <rect x="290" y="66" width="120" height="6" fill="#7a5a3a"/>
+  <g aria-hidden="true"><rect x="380" y="46" width="16" height="20" fill="#c06a4a"/><path d="M388 46q-12-20-2-28 4 14 2 28M388 46q10-22 16-18-4 14-16 18" fill="#5e8c61"/></g>
+  <!-- acervo: livros na prateleira -->
+  <g class="stk" data-k="acervo" tabindex="0" role="button" aria-label="Estante: template com IA" filter="url(#adesivo)">
+    <rect x="296" y="30" width="10" height="36" fill="#651626"/><rect x="307" y="34" width="9" height="32" fill="#1D2A45"/>
+    <rect x="317" y="28" width="12" height="38" fill="#e9b8b0"/><rect x="330" y="36" width="9" height="30" fill="#f2c14e"/>
+    <rect x="341" y="40" width="26" height="26" rx="2" fill="#fff" transform="rotate(8 354 53)"/>
+    <text x="354" y="56" font-family="League Gothic,sans-serif" font-size="9" fill="#651626" text-anchor="middle" textLength="22" lengthAdjust="spacingAndGlyphs" transform="rotate(8 354 53)">TEMPLATE</text>
+  </g>
+  <!-- quadro de avisos: LabTech -->
+  <g aria-hidden="true"><rect x="14" y="22" width="128" height="100" rx="5" fill="#a77c57"/><rect x="20" y="28" width="116" height="88" fill="#d9b48a"/></g>
+  <g class="stk" data-k="labtech" tabindex="0" role="button" aria-label="Quadro de avisos: LabTech" filter="url(#adesivo)">
+    <rect x="62" y="36" width="64" height="70" rx="3" fill="#1D2A45" transform="rotate(4 94 71)"/>
+    <text x="94" y="66" fill="#fff" font-family="League Gothic,sans-serif" font-size="20" text-anchor="middle" textLength="54" lengthAdjust="spacingAndGlyphs" transform="rotate(4 94 71)">LABTECH</text>
+    <text x="94" y="84" fill="#f2c14e" font-family="Caveat,cursive" font-size="12" text-anchor="middle" textLength="54" lengthAdjust="spacingAndGlyphs" transform="rotate(4 94 71)">lista de espera</text>
+    <circle cx="94" cy="40" r="4" fill="#e9b8b0"/>
+  </g>
+  <g aria-hidden="true">
+    <rect x="26" y="40" width="34" height="40" fill="#fff" transform="rotate(-6 43 60)"/>
+    <path d="M31 50h22M31 57h16M31 64h20" stroke="#651626" stroke-width="2" transform="rotate(-6 43 60)"/>
+    <rect x="28" y="88" width="30" height="20" fill="#f6e3a4" transform="rotate(3 43 98)"/>
+  </g>
+  <!-- quadro pintado -->
+  <g class="stk" data-k="pintura" tabindex="0" role="button" aria-label="Quadro que eu pintei" filter="url(#adesivo)">
+    <rect x="300" y="90" width="58" height="72" fill="#7a5a3a"/><rect x="305" y="95" width="48" height="62" fill="#f3d9c9"/>
+    <circle cx="320" cy="116" r="11" fill="#e07a5f"/><path d="M305 140q14-12 24-4t24-8V157H305z" fill="#3d5a80"/>
+  </g>
+  <!-- prancheta (lado direito) -->
+  <g aria-hidden="true">
+    <path d="M330 330l14-96M396 330l-10-96M340 280h48" stroke="#3a2e24" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="stk" data-k="prancheta" tabindex="0" role="button" aria-label="Prancheta: meu jeito de cotar no automático" filter="url(#adesivo)">
+    <polygon points="306,240 414,240 404,170 316,170" fill="#fbfaf6" stroke="#1D2A45" stroke-width="2.5"/>
+    <path d="M312 230h96" stroke="#1D2A45" stroke-width="3"/>
+    <path d="M326 186h30v28h-30zM356 186h36v40h-36z" fill="none" stroke="#1D2A45" stroke-width="1.4"/>
+    <path d="M326 180h66M326 177v6M356 177v6M392 177v6" stroke="#651626" stroke-width="1.3"/>
+    <text x="336" y="176" font-size="6" font-weight="700" font-family="Raleway" fill="#651626">3,00</text>
+    <text x="368" y="176" font-size="6" font-weight="700" font-family="Raleway" fill="#651626">3,60</text>
+    <rect x="300" y="214" width="34" height="7" rx="3" fill="#f2c14e" transform="rotate(-24 317 217)"/>
+  </g>
+  <!-- bancada -->
+  <rect x="0" y="232" width="300" height="12" fill="#6b4a33"/>
+  <rect x="0" y="244" width="300" height="6" fill="#553a28"/>
+  <path d="M18 250v84M282 250v84" stroke="#553a28" stroke-width="8"/>
+  <rect x="200" y="252" width="76" height="60" fill="#7a5a3a"/><path d="M204 272h68M204 292h68" stroke="#553a28" stroke-width="2"/>
+  <!-- monitores: cotar -->
+  <g class="stk" data-k="cotar" tabindex="0" role="button" aria-label="Monitor com o Revit: meu jeito de cotar no automático" filter="url(#adesivo)">
+    <rect x="54" y="136" width="150" height="88" rx="5" fill="#111a2c"/>
+    <rect x="59" y="141" width="140" height="78" fill="url(#tela)"/>
+    <path d="M78 160h40v30h-40zM118 160h50v44h-50zM78 190h40v14h-40z" fill="none" stroke="#cfe1ea" stroke-width="1.4"/>
+    <path d="M78 153h90M78 150v6M118 150v6M168 150v6M176 160v44M173 160h6M173 204h6" stroke="#f2c14e" stroke-width="1.3"/>
+    <rect x="148" y="208" width="46" height="9" rx="2" fill="#651626"/>
+    <text x="171" y="215" font-size="6" font-weight="800" font-family="Raleway" fill="#fff" text-anchor="middle">COTAR ✓</text>
+    <path d="M122 224v8M108 232h28" stroke="#111a2c" stroke-width="5"/>
+  </g>
+  <g aria-hidden="true">
+    <rect x="212" y="150" width="68" height="74" rx="4" fill="#111a2c" transform="rotate(0)"/>
+    <rect x="216" y="154" width="60" height="66" fill="#f3efe8"/>
+    <path d="M222 164h48M222 172h40M222 180h44M222 188h30" stroke="#1D2A45" stroke-width="2"/>
+    <rect x="222" y="196" width="48" height="16" fill="#e9b8b0"/>
+    <path d="M246 224v8M236 232h20" stroke="#111a2c" stroke-width="5"/>
+    <rect x="70" y="226" width="96" height="6" rx="2" fill="#d8cfc1"/>
+    <rect x="176" y="225" width="12" height="7" rx="3" fill="#d8cfc1"/>
+  </g>
+  <!-- luminária -->
+  <g aria-hidden="true"><path d="M30 232V176l26-30" stroke="#1D2A45" stroke-width="4" fill="none"/><path d="M44 136l30 14-14 10z" fill="#651626"/></g>
+  <!-- café -->
+  <g class="stk" data-k="cafe" tabindex="0" role="button" aria-label="Café" filter="url(#adesivo)">
+    <rect x="12" y="210" width="20" height="22" rx="3" fill="#e9b8b0"/>
+    <path d="M32 215q9 2 0 12" stroke="#e9b8b0" stroke-width="3" fill="none"/>
+  </g>
+  <!-- celular: Sprint -->
+  <g class="stk" data-k="sprint" tabindex="0" role="button" aria-label="Celular com WhatsApp: Sprint, ajuda de perto" filter="url(#adesivo)">
+    <rect x="256" y="206" width="22" height="26" rx="4" fill="#1D2A45" transform="rotate(10 267 219)"/>
+    <rect x="259" y="210" width="16" height="18" rx="2" fill="#1f8f4e" transform="rotate(10 267 219)"/>
+    <path d="M262 216h10M262 221h7" stroke="#fff" stroke-width="1.6" transform="rotate(10 267 219)"/>
+  </g>
+  <!-- fone -->
+  <g class="stk" data-k="fone" tabindex="0" role="button" aria-label="Fone de ouvido" filter="url(#adesivo)">
+    <path d="M22 300q0-24 22-24t22 24" stroke="#1D2A45" stroke-width="5" fill="none"/>
+    <rect x="16" y="294" width="11" height="18" rx="4" fill="#651626"/><rect x="61" y="294" width="11" height="18" rx="4" fill="#651626"/>
+  </g>
+  <!-- luz -->
+  <polygon id="luz" points="0,0 0,0 0,0" fill="#ffd96a"/>
+  <!-- pinos piscando -->
+  <g id="pinos" aria-hidden="true"></g>
+</svg>
+</section>
 
-  <section class="links wrap" aria-label="Links">
-    <h2>Também por aqui</h2>
-    <a class="link" id="link-sprint" href="#diagnostico">
-      <strong>Sprint Revit</strong>
-      <span>14 dias no seu projeto real. Comece pelo diagnóstico</span>
-    </a>
-    <!-- Ferramentas prontas: escondido por enquanto (26/10), foco no Sprint -->
-  </section>
-  <footer class="rodape wrap">@desiree.fontes</footer>
-</main>
+<section class="destaque">
+  <span class="tag">Mais procurado</span>
+  <h2>Meu jeito de cotar no automático</h2>
+  <p>Você conversa com o Claude e ele cota planta, corte, fachada e 3D no seu Revit, em todas as disciplinas. R$ 47, acesso na hora.</p>
+  <a class="btn" href="https://desireefontes.github.io/links-desiree/cotar-no-automatico/">Quero ver como é</a>
+</section>
 
-<!-- ======== PERGUNTAS ======== -->
-<main id="quiz" class="tela">
-  <div class="quiz wrap">
-    <div class="topo-quiz">
-      <button class="voltar" id="voltar">Voltar</button>
-      <span id="contador" style="font-size:14px;color:var(--suave);font-weight:600"></span>
-    </div>
-    <div class="cota" id="cota-quiz" aria-hidden="true"></div>
-    <h1 class="pergunta" id="pergunta" tabindex="-1"></h1>
-    <div class="opcoes" id="opcoes" role="group"></div>
+<section class="oi">
+  <svg width="88" height="88" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#651626"/><path d="M20 84q4-26 22-26t22 26z" fill="#F3EFE8"/><circle cx="42" cy="36" r="14" fill="#e9b8b0"/><path d="M28 36q0-20 16-18 14 2 12 22-4-12-14-14-8 2-14 10z" fill="#2b1a14"/></svg>
+  <div>
+    <h2>Oi, eu sou a Desiree!</h2>
+    <p>Arquiteta que trabalha com tecnologia. Eu ensino a IA a fazer no Revit o que me tomava a tarde, e mostro os bastidores por aqui.</p>
   </div>
+</section>
+<div class="links">
+  <a href="https://www.instagram.com/desiree.fontes/">Instagram</a>
+  <a href="https://ig.me/m/desiree.fontes">Me chama no direct</a>
+</div>
+<p class="rascunho">Prévia: os textos dos objetos pessoais são rascunho para você trocar pelos seus.</p>
 </main>
 
-<!-- ======== RESULTADO ======== -->
-<main id="resultado" class="tela">
-  <div class="resultado wrap">
-    <article class="prancha">
-      <div class="corpo">
-        <h2 id="r-titulo" tabindex="-1"></h2>
-        <p id="r-texto"></p>
-        <p id="r-tempo"></p>
-        <div class="medida" aria-hidden="true">
-          <div class="cota" id="cota-resultado"></div>
-          <div class="escala"><span>processo leve</span><span>muito retrabalho</span></div>
-        </div>
-      </div>
-      <div class="carimbo">
-        <div class="largo"><small>Projeto</small><b>Diagnóstico de processo no Revit</b></div>
-        <div class="largo"><small>Resultado</small><b id="r-faixa"></b></div>
-        <div class="esq"><small>Pontuação</small><b id="r-score"></b></div>
-        <div><small>Data</small><b id="r-data"></b></div>
-        <div class="largo"><small>Maior incômodo</small><b id="r-dor"></b></div>
-      </div>
-    </article>
-    <div class="acoes" id="acoes"></div>
-    <p class="privacidade">Suas respostas não ficam salvas. Elas só chegam até mim se você clicar para falar no WhatsApp.</p>
-    <button class="refazer" id="refazer">Refazer o diagnóstico</button>
-  </div>
-</main>
+<div class="card" id="card" role="dialog" aria-labelledby="ct">
+  <button class="x" id="fechar" aria-label="Fechar">×</button>
+  <span class="tag" id="ctag"></span>
+  <h3 id="ct"></h3>
+  <div id="cp"></div>
+  <a class="btn" id="cb"></a>
+  <button class="btn sec" id="volta">Voltar pra estação</button>
+</div>
 
 <script>
-/* ===== CONFIGURAÇÃO: ajuste aqui ===== */
-const CONFIG = {
-  whatsapp: '5511988114901',
-  instagram: 'https://www.instagram.com/desiree.fontes/',
-  direct: 'https://ig.me/m/desiree.fontes', // lista do LabTech: a pessoa manda LABTECH no direct
-  ferramentasUrl: '' // página das ferramentas. Vazio = link escondido.
+{
+const zap='https://wa.me/5511988114901?text='+encodeURIComponent('Oi, Desiree! Vim pela página e quero saber do Sprint.');
+const cot='https://desireefontes.github.io/links-desiree/cotar-no-automatico/';
+const ig='https://www.instagram.com/desiree.fontes/';
+const itens={
+  cotar:{tag:'No monitor · R$ 47',t:'Meu jeito de cotar no automático',p:['Planta, corte, fachada e 3D cotados pelo Claude no seu Revit, em todas as disciplinas. Você pede, ele cota; um Ctrl+Z desfaz tudo.'],b:'Quero ver como é',h:cot},
+  prancheta:{tag:'Na prancheta · R$ 47',t:'Meu jeito de cotar no automático',p:['Do jeito que eu cotava na prancheta, agora no automático: planta, corte, fachada e 3D no seu Revit.'],b:'Quero ver como é',h:cot},
+  sprint:{tag:'No celular · ajuda de perto',t:'Sprint',p:['Eu olho o seu caso e monto com você a automação do que mais toma o seu tempo no Revit.','Duas semanas montando juntas, mais suporte para colocar na rotina.'],b:'Falar comigo no WhatsApp',h:zap,zap:1},
+  labtech:{tag:'No quadro · lista de espera',t:'LabTech',p:['Meu laboratório de tecnologia: IA e automação para quem projeta. Hoje começa forte no Revit, com as habilidades que eu uso na documentação, e vai além dele.','Encontros pra aplicar no seu projeto. Manda LABTECH no direct pra entrar na lista.'],b:'Mandar LABTECH no direct',h:'https://ig.me/m/desiree.fontes'},
+  acervo:{tag:'Na estante · em breve',t:'Meu jeito de fazer template com IA',p:['Template bonito, vistas organizadas e representação caprichada, montado começando pela entrega. Está sendo construído nos bastidores.'],b:'Quero saber quando sair',h:'https://ig.me/m/desiree.fontes'},
+  pintura:{tag:'Pra me conhecer',t:'Eu também pinto',p:['Antes do Revit tomar conta, eu gravava meus processos de pintura. Esse quadro é um pedaço disso.'],b:'Ver no Instagram',h:ig},
+  cafe:{tag:'Pra me conhecer',t:'O café da entrega',p:['Toda prancha entregue aqui teve um café do lado. Hoje ele esfria menos, porque a cota sai sozinha.'],b:'Ver os bastidores',h:ig},
+  fone:{tag:'Pra me conhecer',t:'Música de elevador',p:['Trilha oficial das minhas tardes de documentação. Nos stories você descobre qual é a da semana.'],b:'Ver os stories',h:ig}
 };
-
-/* ===== PERGUNTAS ===== (pontos de 0 a 3; a última não pontua) */
-const PERGUNTAS = [
-  {id:'tempo', resumo:'Ajustes repetidos por semana', texto:'Quanto tempo por semana você gasta em ajustes repetidos, como cotar, tagear, renomear e renumerar?',
-   opcoes:[['Menos de 1 hora',0],['De 1 a 3 horas',1],['De 3 a 6 horas',2],['Mais de 6 horas',3]]},
-  {id:'voltas', resumo:'Voltas de uma prancha', texto:'Quantas vezes uma prancha volta para correção antes de sair?',
-   opcoes:[['Sai de primeira ou volta uma vez',0],['Duas vezes',1],['Três ou quatro vezes',2],['Cinco ou mais',3]]},
-  {id:'alteracao', resumo:'Pranchas afetadas por alteração', texto:'Quando o projeto muda, quantas pranchas você precisa revisar ou corrigir na mão?',
-   opcoes:[['Uma ou duas',0],['De 3 a 5',1],['De 6 a 10',2],['Mais de 10',3]]},
-  {id:'template', resumo:'Template', texto:'O seu escritório tem um template, e ele é seguido?',
-   opcoes:[['Tem e todo mundo segue',0],['Tem, mas cada um segue de um jeito',1],['Tem, mas ninguém segue',2],['Não tem template',3]]},
-  {id:'pessoa', resumo:'Entrega executiva', texto:'A entrega executiva depende de uma pessoa específica?',
-   opcoes:[['Não, qualquer pessoa da equipe entrega',0],['Em parte',1],['Sim, sem essa pessoa não sai',3]]},
-  {id:'tentou', resumo:'Tentativa de automatizar', texto:'Você já tentou automatizar alguma tarefa no Revit, com IA, plugin ou rotina pronta?',
-   opcoes:[['Não sinto necessidade',0],['Nunca tentei',1],['Tentei e funcionou',1],['Tentei e desisti',3]]},
-  {id:'projetos', resumo:'Projetos ativos', texto:'Quantos projetos ativos você toca ao mesmo tempo?',
-   opcoes:[['Um',0],['Dois ou três',1],['De quatro a seis',2],['Sete ou mais',3]]},
-  {id:'dor', resumo:'Maior incômodo', texto:'O que mais te incomoda hoje no Revit?',
-   opcoes:[['Cotar e tagear na mão',null],['Conferir e revisar pranchas',null],['Retrabalho a cada alteração',null],['Tabela que não bate com o modelo',null],['Falta de padrão entre os projetos',null]]},
-  {id:'caminho', resumo:'Como prefere resolver', texto:'Como você prefere resolver isso?',
-   opcoes:[['Quero que alguém monte pra mim, no meu padrão, e eu só uso',null],['Quero aprender a montar as minhas skills e automações',null]]}
+const dores=[
+  ['Perco a tarde cotando','cotar'],
+  ['Minha prancha fica feia','acervo'],
+  ['Quero usar IA no meu trabalho e não sei por onde começar','labtech'],
+  ['Quero ajuda de perto','sprint']
 ];
-const PONTUAVEIS = PERGUNTAS.filter(p=>p.opcoes.some(o=>o[1]!==null));
-const MAX = PONTUAVEIS.reduce((s,p)=>s+Math.max(...p.opcoes.map(o=>o[1])),0);
-
-let atual = 0;
-const respostas = {};
-const $ = id => document.getElementById(id);
-const wa = msg => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
-
-/* links da bio */
-// link-ferramentas escondido por enquanto (26/10)
-
-function mostrar(tela, foco){
-  document.querySelectorAll('.tela').forEach(t=>t.classList.toggle('ativa', t.id===tela));
-  window.scrollTo(0,0);
-  if (foco) $(foco).focus({preventScroll:true});
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('dores').innerHTML=dores.map((d,i)=>`<button data-i="${i}"><span>${i+1}</span>${esc(d[0])}</button>`).join('');
+const sc=$('sc'),luz=$('luz'),card=$('card'),NS='http://www.w3.org/2000/svg';
+const lamp={x:60,y:150};
+const caixa=k=>sc.querySelector(`[data-k="${k}"]`).getBBox();
+sc.querySelectorAll('.stk').forEach(g=>{const b=g.getBBox(),c=document.createElementNS(NS,'circle');c.setAttribute('cx',b.x+b.width-2);c.setAttribute('cy',b.y+2);c.setAttribute('r',4);c.setAttribute('fill','#f2c14e');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','1.5');c.setAttribute('class','pino');$('pinos').appendChild(c)});
+function abrir(k){
+  const it=itens[k];if(!it)return;
+  sc.querySelectorAll('.stk').forEach(g=>g.classList.toggle('alvo',g.dataset.k===k));
+  sc.classList.add('dim');
+  const b=caixa(k);
+  luz.setAttribute('points',`${lamp.x},${lamp.y} ${b.x-6},${b.y+b.height+6} ${b.x+b.width+6},${b.y+b.height+6} ${b.x+b.width+6},${b.y-6}`);
+  luz.style.opacity=.45;
+  $('ctag').textContent=it.tag;$('ct').textContent=it.t;
+  $('cp').innerHTML=it.p.map(x=>`<p>${esc(x)}</p>`).join('');
+  $('cb').textContent=it.b;$('cb').href=it.h;$('cb').classList.toggle('zap',!!it.zap);
+  card.classList.add('aberto');
 }
-
-/* desenha uma linha de cota com marcas, preenchida até a fração f, com rótulo opcional */
-function desenharCota(el, divisoes, f, rotulo){
-  let html = '<div class="base"></div><div class="feito" style="width:'+(f*100)+'%"></div>';
-  for (let i=0;i<=divisoes;i++){
-    const x = i/divisoes*100;
-    html += '<div class="tick'+(x<=f*100+0.01?' on':'')+'" style="left:calc('+x+'% - '+(i===divisoes?1.5:0)+'px)"></div>';
-  }
-  if (rotulo) html += '<div class="valor" style="left:'+Math.min(Math.max(f*100,8),92)+'%">'+rotulo+'</div>';
-  el.innerHTML = html;
+function fechar(){card.classList.remove('aberto');sc.classList.remove('dim');sc.querySelectorAll('.stk').forEach(g=>g.classList.remove('alvo'));luz.style.opacity=0;document.querySelectorAll('.dores button').forEach(b=>b.classList.remove('on'))}
+$('dores').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.dores button').forEach(x=>x.classList.toggle('on',x===b));abrir(dores[b.dataset.i][1]);sc.scrollIntoView({behavior:'smooth',block:'center'})});
+sc.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g)abrir(g.dataset.k)});
+sc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-k]');if(g){e.preventDefault();abrir(g.dataset.k)}}});
+$('fechar').onclick=fechar;$('volta').onclick=fechar;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
 }
-
-function renderPergunta(){
-  const p = PERGUNTAS[atual];
-  $('contador').textContent = (atual+1)+' de '+PERGUNTAS.length;
-    $('voltar').textContent = atual===0 ? 'Início' : 'Voltar';
-  desenharCota($('cota-quiz'), PERGUNTAS.length, atual/PERGUNTAS.length, Math.round(atual/PERGUNTAS.length*100)+'%');
-  $('pergunta').textContent = p.texto;
-  const box = $('opcoes'); box.innerHTML='';
-  box.setAttribute('aria-label', p.texto);
-  p.opcoes.forEach(([txt],i)=>{
-    const b = document.createElement('button');
-    b.className = 'opcao' + (respostas[p.id]===i?' sel':'');
-    b.innerHTML = '<span class="marca" aria-hidden="true"></span><span></span>';
-    b.lastChild.textContent = txt;
-    b.setAttribute('aria-pressed', respostas[p.id]===i);
-    b.onclick = ()=>{
-      respostas[p.id]=i;
-      box.querySelectorAll('.opcao').forEach((o,j)=>{o.classList.toggle('sel',j===i);o.setAttribute('aria-pressed',j===i)});
-      setTimeout(()=>{ if(atual<PERGUNTAS.length-1){atual++;renderPergunta();$('pergunta').focus({preventScroll:true});} else resultado(); }, 220);
-    };
-    box.appendChild(b);
-  });
-}
-
-function texto(id){ const p=PERGUNTAS.find(q=>q.id===id); return p.opcoes[respostas[id]][0]; }
-
-function resultado(){
-  const soma = PONTUAVEIS.reduce((s,p)=>s+p.opcoes[respostas[p.id]][1],0);
-  const score = Math.round(soma/MAX*100);
-  const dor = texto('dor');
-  const dorMin = dor.charAt(0).toLowerCase()+dor.slice(1);
-  let faixa, titulo, corpo, botoes;
-
-  const msgWa = (intencao)=>{
-    const linhas = PERGUNTAS.filter(p=>p.id!=='dor').map(p=>'- '+p.resumo+': '+texto(p.id));
-    return 'Oi, Desiree! Fiz o diagnóstico de Revit.\n'+
-      'Pontuação: '+score+'/100 ('+faixa+')\n'+
-      'Maior incômodo: '+dor+'\n'+linhas.join('\n')+'\n\n'+intencao;
-  };
-
-  if (score>=65){
-    faixa='Alto potencial de ganho de tempo';
-    titulo='Tem bastante tempo para recuperar no seu processo.';
-    corpo='Pelo que você respondeu, o retrabalho já pesa na sua rotina, principalmente em '+dorMin+'. É exatamente esse tipo de gargalo que eu investigo e ajusto no Sprint Revit, dentro do projeto que você já está desenvolvendo.';
-    botoes=[['Conversar sobre o Sprint no WhatsApp', wa(msgWa('Quero conversar sobre o Sprint Revit.')),'principal']];
-  } else if (score>=35){
-    faixa='Gargalos pontuais';
-    titulo='Seu processo funciona, mas tem pontos que tomam tempo sem necessidade.';
-    corpo='O que mais aparece nas suas respostas é '+dorMin+'. Dá para resolver isso sem refazer o seu processo inteiro: no Sprint Revit eu acho o gargalo e implemento a solução com você, no seu projeto real.';
-    botoes=[['Conversar sobre o Sprint no WhatsApp', wa(msgWa('Quero entender se o Sprint Revit faz sentido para mim.')),'principal']];
-  } else {
-    faixa='Processo sob controle';
-    titulo='Você já trabalha de um jeito organizado.';
-    corpo='O ganho agora está nos detalhes, como '+dorMin+': plugins gratuitos e pequenos ajustes resolvem boa parte. Eu mostro vários deles no Instagram.';
-    botoes=[['Seguir @desiree.fontes', CONFIG.instagram,'principal'],['Tirar uma dúvida no WhatsApp', wa(msgWa('Tenho uma dúvida sobre o meu processo.')),'linha']];
-  }
-
-  /* quem quer aprender a montar vai para a lista do LabTech (uma palavra só, sem o Sprint) */
-  if (respostas.caminho===1){
-    corpo = 'O que mais aparece nas suas respostas é '+dorMin+'. Como você quer aprender a montar as suas próprias skills e automações, o caminho é o LabTech, que eu estou reconstruindo do zero. Me manda LABTECH no direct que eu te coloco na lista.';
-    botoes = score>=35
-      ? [['Mandar LABTECH no direct', CONFIG.direct,'principal']]
-      : [['Mandar LABTECH no direct', CONFIG.direct,'principal'],['Seguir @desiree.fontes', CONFIG.instagram,'linha']];
-  }
-
-  $('r-titulo').textContent = titulo;
-  $('r-texto').textContent = corpo;
-  $('r-tempo').textContent = 'Você contou que gasta '+texto('tempo').toLowerCase()+' por semana em ajustes repetidos.';
-  $('r-score').textContent = score+' de 100';
-  $('r-data').textContent = new Date().toLocaleDateString('pt-BR');
-  $('r-dor').textContent = dor;
-  desenharCota($('cota-resultado'), 10, score/100, String(score));
-  $('r-faixa').textContent = faixa;
-  const acoes = $('acoes'); acoes.innerHTML='';
-  botoes.forEach(([t,href,tipo])=>{
-    const a=document.createElement('a'); a.className='btn btn-'+tipo; a.textContent=t; a.href=href; a.target='_blank'; a.rel='noopener'; acoes.appendChild(a);
-  });
-  mostrar('resultado','r-titulo');
-}
-
-$('comecar').onclick = ()=>{ atual=0; renderPergunta(); mostrar('quiz','pergunta'); };
-$('link-sprint').onclick = (e)=>{ e.preventDefault(); $('comecar').click(); };
-$('voltar').onclick = ()=>{ if(atual===0) mostrar('inicio'); else { atual--; renderPergunta(); } };
-$('refazer').onclick = ()=>{ for(const k in respostas) delete respostas[k]; atual=0; renderPergunta(); mostrar('quiz','pergunta'); };
 </script>
 </body>
 </html>
