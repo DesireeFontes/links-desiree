@@ -145,6 +145,15 @@ footer a{color:var(--muted)}
 [data-tema=b] .valor{font-family:"League Gothic";font-weight:400;font-size:110px;color:var(--ox);line-height:1}
 [data-tema=b] .cta{font-family:Montserrat;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;box-shadow:0 10px 24px rgba(232,102,46,.45)}
 
+
+.pend{background:#FFE9A8;color:#5a4300;border-radius:5px;padding:0 6px;font-weight:700}
+.ras{background:#FFF4E8;color:#23191A;text-align:center;font-size:14px;font-weight:600;padding:8px 16px;border-bottom:2px solid var(--lar)}
+.nome{font-family:Caveat,cursive;font-size:34px;line-height:1.05;color:#F2B9A8;margin:0 0 14px}
+[data-tema=b] .hero h1{font-size:clamp(54px,8.4vw,100px)}
+.lista{list-style:none;padding:0;margin:26px 0 18px}.lista li{background:#fff;border-radius:6px;padding:15px 18px;margin-top:9px;border-left:6px solid var(--lar);font-weight:600;box-shadow:0 8px 20px rgba(79,17,24,.08)}
+.conv p{font-size:20px;color:#EBD8D3;margin:0 0 18px}.conv h2{margin:0 0 26px}.conv .fim{font-family:Caveat,cursive;font-size:36px;line-height:1.1;color:#F2B9A8;margin:26px 0 0}
+.leva li{align-items:flex-start}.leva small{display:block;font-size:14.5px;color:var(--muted);font-weight:400}
+.quem p{font-size:18px}.quem b{color:var(--ox)}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -169,10 +178,11 @@ footer a{color:var(--muted)}
 <header class="hero">
   <div class="wrap">
     <div class="marca">Desiree Fontes <span>· arquiteta que trabalha com tecnologia</span></div>
-    <h1>Meu jeito de cotar no automático</h1>
-    <p class="sub">Tem tutorial demais por aí. Esse é o jeito que eu testei e uso: um plugin para Revit que monta o pedido, e o Claude, a IA da Anthropic, cota a sua planta.</p>
+    <p class="nome">Meu jeito de cotar no automático</p>
+    <h1>Pare de cotar linha por linha. Comece a conferir.</h1>
+    <p class="sub">Um plugin para Revit que monta o pedido, e o Claude, a IA da Anthropic, cota a sua planta. Sem programar e sem mudar o seu template.</p>
     <a class="cta" href="#preco">Quero o seu jeito de cotar no Revit</a>
-    <div class="selos"><span>Funciona com o Claude</span><span>Revit completo 2023 a 2027 (não LT)</span><span>Windows</span></div>
+    <div class="selos"><span>Funciona com o Claude</span><span>Revit completo (não LT)</span><span>Windows</span></div>
     <div class="ad">
       <figure><span class="tag">Antes</span><img src="img/planta-antes.jpg" alt="Planta do pavimento superior no Revit, sem cotas"></figure>
       <figure><span class="tag d">Um pedido depois</span><img src="img/planta-depois.jpg" alt="A mesma planta cotada: paredes, vãos, totais, medidas internas e níveis"></figure>
@@ -183,10 +193,19 @@ footer a{color:var(--muted)}
 
 <section>
   <div class="wrap narrow">
-    <h2>O cliente mexeu numa janela. E lá se vão as linhas de cota inteiras.</h2>
-    <p class="grande muted">Cota é trabalho com regra. Trabalho com regra, eu delego.</p>
-    <div class="numero"><b>80%</b><span>menos tempo cotando uma planta*</span></div>
-    <p class="nota-num">* Minha estimativa, numa planta de casa: cerca de 1 hora cotando à mão × uns 10 minutos com o plugin, já contando a conferência. O Claude cota em segundos; o resto é você olhando.</p>
+    <h2>Se hoje você:</h2>
+    <ul class="lista"><li>mexe numa janela e perde a linha de cota inteira</li><li>acha ambiente sem cota depois que já entregou</li><li>deixa a cota para o fim, com o prazo em cima</li><li>abre vista por vista para ver o que faltou</li></ul>
+    <p style="font-size:19px;margin:0">Saiba que é mais comum do que você imagina. Eu passei semanas montando prancha assim.</p>
+  </div>
+</section>
+
+<section class="porque">
+  <div class="wrap narrow conv">
+    <p>Você acha que cotar demora porque é muita cota.</p>
+    <h2>Mas não é isso. É que você decide tudo de novo em cada vista.</h2>
+    <p>O que cotar. Por onde passa a linha. Qual a distância de uma pra outra.</p>
+    <p>Aí o projeto muda, e você decide de novo.</p>
+    <p class="fim">Cota é trabalho com regra. Trabalho com regra, eu delego.</p>
   </div>
 </section>
 
@@ -245,6 +264,15 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section class="cinza">
+  <div class="wrap narrow">
+    <h2>Com isso, você passa a:</h2>
+    <ul class="lista"><li>ter tempo de conferir a planta antes de entregar</li><li>receber uma alteração sem recomeçar as cotas do zero</li><li>manter o mesmo padrão de cota de uma vista para a outra</li><li>deixar a sua cabeça para a parte técnica</li></ul>
+    <div class="numero"><b>80%</b><span>menos tempo cotando uma planta*</span></div>
+    <p class="nota-num">* Minha estimativa, numa planta de casa: cerca de 1 hora cotando à mão × uns 10 minutos com o plugin, já contando a conferência. O Claude cota em segundos; o resto é você olhando.</p>
+  </div>
+</section>
+
 <section class="porque">
   <div class="wrap">
     <div class="rot" style="color:#E8A08A">Por que desse jeito</div>
@@ -270,14 +298,12 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="rot">Você não precisa</div>
-    <div class="nao">
-      <div>Saber programar nem abrir o Dynamo</div>
-      <div>Mudar o seu template</div>
-      <div>Ficar olhando enquanto ele trabalha</div>
-    </div>
+<section class="cinza">
+  <div class="wrap narrow quem">
+    <h2>Quem fez esse plugin</h2>
+    <p style="margin-top:20px">Eu sou a Desiree, arquiteta. Fiz projeto executivo até a obra, e qualquer alteração virava dias cotando de novo.</p>
+    <p>O repetitivo me incomodava. Fui pro Dynamo, depois pra programação, e com a IA eu consegui ensinar o jeito que eu coto.</p>
+    <p style="margin:0"><b>A IA adianta a cota. A conferência continua com quem projeta.</b></p>
   </div>
 </section>
 
@@ -286,10 +312,10 @@ footer a{color:var(--muted)}
     <h2>Toma aqui o meu jeito de cotar no Revit com IA.</h2>
     <div class="caixa">
       <ul class="leva">
-        <li><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>O plugin (Revit completo 2023 a 2027, Windows)</li>
-        <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Guia passo a passo com prints</li>
-        <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Vídeo de uso na área de membros</li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg>As atualizações do plugin</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span><b>O plugin</b><small>Para você cotar sem escrever pedido para a IA.</small></span></li>
+        <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span><b>Guia passo a passo com prints</b><small>Para você instalar sem depender de ninguém.</small></span></li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span><b>Vídeo de uso</b><small>Para você ver o plugin cotando antes de abrir o seu projeto.</small></span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg><span><b>As atualizações do plugin</b><small>Para você usar as melhorias sem pagar de novo.</small></span></li>
       </ul>
       <div class="precisa"><b>Você vai usar com o Claude.</b> É a IA da Anthropic: o aplicativo é gratuito para baixar e funciona até no plano grátis, com menos pedidos por dia. O Claude não está incluído no valor.</div>
       <div class="valor">R$ 47</div>
@@ -306,18 +332,12 @@ footer a{color:var(--muted)}
     <h2>Perguntas</h2>
     <div style="margin-top:18px">
       <details><summary>Funciona com o ChatGPT ou outra IA?</summary><p>Não. O plugin foi feito e testado com o Claude, a IA da Anthropic. É ele que conversa com o seu Revit.</p></details>
-      <details><summary>O que eu preciso ter?</summary><p>Revit 2023 a 2027 completo (o Revit LT não aceita plugin), Windows e o aplicativo do Claude no computador. Funciona até no plano gratuito do Claude, só que com menos pedidos por dia.</p></details>
+      <details><summary>O que eu preciso ter?</summary><p>Revit completo 2023 a 2027 (o Revit LT não aceita plugin), Windows e o aplicativo do Claude no computador. Funciona até no plano gratuito do Claude, só que com menos pedidos por dia. Eu uso no Revit 2025; se der problema na sua versão, me chama no WhatsApp.</p></details>
       <details><summary>Ele apaga as minhas cotas?</summary><p>Não. Ele mantém o que você já fez e completa o que falta. E tudo o que ele faz num pedido sai com um Ctrl+Z.</p></details>
       <details><summary>Funciona no meu template?</summary><p>Funciona. Ele usa os tipos de cota do seu arquivo. Você escolhe o tipo e a distância entre as linhas uma vez, e ele grava.</p></details>
       <details><summary>O meu projeto vai para a internet?</summary><p>A IA recebe o pedido e o que ela lê da vista para cotar. Se o projeto é de cliente, confere o que o seu contrato permite.</p></details>
-      <details><summary>E se travar na instalação?</summary><p>Me chama no WhatsApp que eu te acompanho até funcionar.</p></details>
+      <details><summary>E se travar na instalação?</summary><p>Me chama no WhatsApp que eu te ajudo.</p></details>
     </div>
-  </div>
-</section>
-
-<section class="cinza">
-  <div class="wrap narrow">
-    <p style="font-size:20px;margin:0">Sou a Desiree, arquiteta. Trabalho com documentação executiva em Revit e fui ensinando ao Claude o jeito que eu coto. Pega para você também.</p>
   </div>
 </section>
 
